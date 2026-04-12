@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Shela 🎂</title>
+<title>Happy Birthday Shela 🌌</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
 <style>
 *{
     margin:0;
@@ -12,45 +14,94 @@
     box-sizing:border-box;
     font-family:'Poppins',sans-serif;
 }
+
 body{
     min-height:100vh;
+    overflow:hidden;
     display:flex;
     justify-content:center;
     align-items:center;
-    overflow:hidden;
-    background:linear-gradient(135deg,#ff7eb3,#7873f5,#4facfe);
-    background-size:400% 400%;
-    animation:bgMove 12s ease infinite;
-}
-@keyframes bgMove{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
+    background:#050814;
 }
 
+/* 🌌 NIGHT SKY */
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:transparent;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:0.6;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:0.2;}
+    to{opacity:1;}
+}
+
+/* 🌠 SHOOTING STAR */
+.shooting-star{
+    position:absolute;
+    width:120px;
+    height:2px;
+    background:linear-gradient(-45deg,white,transparent);
+    animation:shoot 3s linear infinite;
+    opacity:0;
+}
+
+@keyframes shoot{
+    0%{
+        transform:translateX(0) translateY(0) rotate(45deg);
+        opacity:0;
+    }
+    10%{opacity:1;}
+    100%{
+        transform:translateX(600px) translateY(600px) rotate(45deg);
+        opacity:0;
+    }
+}
+
+/* ✉️ ENVELOPE */
 .envelope{
     width:240px;
     height:160px;
-    background:#ff4d6d;
+    background:#ff2e63;
     position:relative;
     border-radius:0 0 18px 18px;
     cursor:pointer;
-    box-shadow:0 15px 35px rgba(0,0,0,.25);
+    box-shadow:0 0 25px rgba(255,46,99,0.5);
+    animation:float 2.5s infinite ease-in-out;
     z-index:5;
 }
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
 .flap{
     position:absolute;
     width:100%;
     height:100%;
-    background:#ff6f91;
+    background:#ff5c8a;
     clip-path:polygon(0 0,100% 0,50% 60%);
     transform-origin:top;
     transition:.8s;
 }
+
 .open .flap{
     transform:rotateX(180deg);
 }
 
+/* 📜 CARD */
 .card{
     position:absolute;
     width:90%;
@@ -58,82 +109,122 @@ body{
     padding:35px;
     border-radius:28px;
     text-align:center;
-    background:rgba(255,255,255,0.15);
-    backdrop-filter:blur(20px);
-    box-shadow:0 10px 35px rgba(0,0,0,.25);
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(18px);
+    box-shadow:0 0 30px rgba(255,255,255,0.08);
     color:white;
     opacity:0;
     transform:scale(.7);
     transition:.8s;
     pointer-events:none;
 }
+
 .card.show{
     opacity:1;
     transform:scale(1);
     pointer-events:auto;
 }
+
 h1{
     font-size:2.2rem;
     margin-bottom:15px;
+    text-shadow:0 0 15px rgba(255,255,255,0.3);
 }
+
 .typing{
-    min-height:90px;
+    min-height:100px;
     line-height:1.8;
 }
+
 button{
     margin-top:25px;
     padding:15px 30px;
     border:none;
     border-radius:15px;
-    background:white;
-    color:#ff4da6;
+    background:#ff2e63;
+    color:white;
     font-weight:700;
     cursor:pointer;
     transition:.3s;
-}
-button:hover{
-    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 0 20px rgba(255,46,99,0.4);
 }
 
-.floating,.confetti{
+button:hover{
+    transform:scale(1.05);
+}
+
+/* 💖 FLOAT EMOJI */
+.floating{
     position:absolute;
+    animation:floatEmoji 7s linear infinite;
     pointer-events:none;
 }
-.floating{
-    animation:float 7s linear infinite;
+
+@keyframes floatEmoji{
+    0%{transform:translateY(100vh);opacity:0;}
+    10%{opacity:1;}
+    100%{transform:translateY(-20vh);opacity:0;}
 }
+
+/* 🎊 CONFETTI */
 .confetti{
-    width:10px;
-    height:10px;
+    position:absolute;
+    width:8px;
+    height:8px;
     animation:fall 4s linear infinite;
 }
-@keyframes float{
-    0%{transform:translateY(100vh) rotate(0);opacity:0;}
-    10%{opacity:1;}
-    100%{transform:translateY(-20vh) rotate(360deg);opacity:0;}
-}
+
 @keyframes fall{
     0%{transform:translateY(-10vh) rotate(0);}
     100%{transform:translateY(110vh) rotate(720deg);}
 }
 </style>
 </head>
+
 <body>
 
+<!-- 🌌 STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- ✉️ ENVELOPE -->
 <div class="envelope" id="envelope" onclick="bukaSurat()">
     <div class="flap"></div>
 </div>
 
+<!-- 📜 CARD -->
 <div class="card" id="card">
-    <h1>🎂 Happy Birthday Shela 🎉</h1>
+    <h1>🎂 Happy Birthday Shela 🌙</h1>
     <div class="typing" id="typingText"></div>
 
     <button onclick="masukGrup()">
-        Klik di sini kalau kamu mau sampaikan sesuatu 💌
+        Klik di sini 💌
     </button>
 </div>
 
 <script>
+
+/* 🌌 CREATE STARS */
+const starsContainer = document.getElementById("stars");
+for(let i=0;i<120;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    star.style.animationDuration=(1+Math.random()*2)+"s";
+    starsContainer.appendChild(star);
+}
+
+/* 🌠 SHOOTING STARS */
+for(let i=0;i<6;i++){
+    const s=document.createElement("div");
+    s.className="shooting-star";
+    s.style.top=Math.random()*100+"vh";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDelay=Math.random()*5+"s";
+    document.body.appendChild(s);
+}
+
+/* ✉️ OPEN ENVELOPE */
 function bukaSurat(){
     document.getElementById("envelope").classList.add("open");
 
@@ -145,36 +236,41 @@ function bukaSurat(){
     },700);
 }
 
+/* 💌 LINK GRUP */
 function masukGrup(){
-    window.open("https://chat.whatsapp.com/EWbpG9BOLY11lRLJ6T1i89?mode=gi_t","_blank");
+    window.open("https://chat.whatsapp.com/LINK-GRUP-KAMU","_blank");
 }
 
-const pesan = "Happy birthday! Aku mau kasih kado mewah, tapi aku sadar kalau kehadiranku di hidupmu itu sudah kado yang paling istimewa. Hehe!! Sekali lagi happy birthday Cantikkkk!!💞💋";
+/* ✍️ TYPING TEXT */
+const pesan = "Happy birthday! Aku mau kasih kado mewah, tapi aku sadar kalau kehadiranku di hidupmu itu sudah kado paling istimewa. Hehe!! Sekali lagi happy birthday Cantikkkk!!💞💋";
 
-let i = 0;
+let i=0;
 function ketikPesan(){
-    if(i < pesan.length){
-        document.getElementById("typingText").innerHTML += pesan.charAt(i);
+    if(i<pesan.length){
+        document.getElementById("typingText").innerHTML+=pesan.charAt(i);
         i++;
-        setTimeout(ketikPesan, 35);
+        setTimeout(ketikPesan,30);
     }
 }
 
-const emojis = ["🎈","🎉","✨","💖","🎂","🎊"];
-for(let i=0;i<25;i++){
-    const span = document.createElement("span");
-    span.className="floating";
-    span.innerText=emojis[Math.floor(Math.random()*emojis.length)];
-    span.style.left=Math.random()*100+"vw";
-    span.style.fontSize=(20+Math.random()*20)+"px";
-    span.style.animationDuration=(4+Math.random()*5)+"s";
-    document.body.appendChild(span);
+/* 🎉 FLOAT EMOJI */
+const emojis=["🎈","✨","💖","🎂","🎉"];
+for(let i=0;i<20;i++){
+    const e=document.createElement("span");
+    e.className="floating";
+    e.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.fontSize=(18+Math.random()*18)+"px";
+    e.style.animationDuration=(4+Math.random()*5)+"s";
+    document.body.appendChild(e);
 }
 
+/* 🎊 CONFETTI */
 function confettiBurst(){
-    const colors = ["#ff4d6d","#ffd93d","#6bcB77","#4d96ff","#fff"];
+    const colors=["#ff2e63","#ffffff","#4facfe","#ffd93d"];
+
     for(let i=0;i<60;i++){
-        const c = document.createElement("div");
+        const c=document.createElement("div");
         c.className="confetti";
         c.style.left=Math.random()*100+"vw";
         c.style.background=colors[Math.floor(Math.random()*colors.length)];
@@ -184,6 +280,7 @@ function confettiBurst(){
         setTimeout(()=>c.remove(),4000);
     }
 }
+
 </script>
 
 </body>
